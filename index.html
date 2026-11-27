@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summit Plumbing Co. — Canton, MA</title>
+  <meta name="description" content="Fast, reliable plumbing in Canton, MA. Licensed and insured. Available 24/7 for emergencies. Call (508) 555-0142." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B3A6B;
+      --navy-dark: #122B52;
+      --orange: #E07B39;
+      --orange-dark: #C4682A;
+      --white: #FFFFFF;
+      --off-white: #F7F8FA;
+      --gray: #64748B;
+      --light-gray: #E8ECF0;
+      --text: #1A1A2E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--navy);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .logo-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--orange);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.6rem 1.25rem;
+      white-space: nowrap;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(224,123,57,0.12) 0%, transparent 60%);
+    }
+
+    .hero-content { position: relative; max-width: 680px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(224,123,57,0.2);
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--orange);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SERVICES */
+    .section { padding: 5rem 0; }
+    .section-alt { background: var(--off-white); }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      padding: 1.75rem;
+    }
+
+    .service-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(27,58,107,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+
+    .service-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* WHY US */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .why-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .why-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--orange);
+      background: rgba(224,123,57,0.1);
+      width: 1.75rem;
+      height: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .why-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .why-item p {
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .why-cta-block {
+      background: var(--navy);
+      padding: 3rem;
+    }
+
+    .why-cta-block h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-cta-block p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      background: var(--orange);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.5rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      padding: 1.75rem;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.2rem;
+      margin-bottom: 1rem;
+      color: var(--orange);
+      font-size: 0.9rem;
+    }
+
+    .testimonial blockquote {
+      font-size: 0.925rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .testimonial-loc {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    /* CTA BAND */
+    .cta-band {
+      background: var(--orange);
+      padding: 4rem 0;
+    }
+
+    .cta-band-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.025em;
+    }
+
+    .cta-band p {
+      color: rgba(255,255,255,0.8);
+      margin-top: 0.4rem;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-left p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .footer-credit {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-credit a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+    }
+
+    .footer-credit a:hover { color: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .cta-band-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="logo">
+          <span class="logo-name">Summit Plumbing Co.</span>
+          <span class="logo-sub">Licensed &amp; Insured</span>
+        </a>
+        <a href="tel:+15085550142" class="nav-cta">
+          Call (508) 555-0142
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Serving Canton &amp; Surrounding Towns</span>
+        <h1>Fast, Reliable Plumbing<br /><span>You Can Count On.</span></h1>
+        <p>Licensed plumbers available 24/7 for emergencies and scheduled service. No surprise charges, no runaround — just the job done right.</p>
+        <div class="hero-actions">
+          <a href="tel:+15085550142" class="btn-primary">Call Now for Service</a>
+          <a href="#services" class="btn-outline">See What We Do</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="trust-dot"></span> Licensed &amp; Insured</div>
+          <div class="trust-item"><span class="trust-dot"></span> 24/7 Emergency Service</div>
+          <div class="trust-item"><span class="trust-dot"></span> 15+ Years in Business</div>
+          <div class="trust-item"><span class="trust-dot"></span> Upfront Pricing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <p class="section-label">Our Services</p>
+      <h2 class="section-title">Everything your home's plumbing needs.</h2>
+      <p class="section-sub">From routine maintenance to full pipe replacements, we handle it all with the same care and attention to detail.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Emergency Repairs</h3>
+          <p>Burst pipe, flooding, or no hot water? We respond fast, day or night, 365 days a year.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+          </div>
+          <h3>Drain Cleaning</h3>
+          <p>Slow or clogged drains cleared quickly. We use professional-grade equipment to get the job done right.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h3>Water Heater Service</h3>
+          <p>Installation, repair, and replacement of tank and tankless water heaters. All major brands serviced.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <h3>Pipe Installation &amp; Repair</h3>
+          <p>New construction plumbing, pipe relining, full replacements, and all repairs in between.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <h3>Bathroom &amp; Kitchen Plumbing</h3>
+          <p>Full bathroom and kitchen plumbing for remodels and new installations. Fixtures, faucets, sinks, and more.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h3>Leak Detection</h3>
+          <p>Find hidden leaks before they become expensive damage. Non-invasive detection methods available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <p class="section-label">Why Summit</p>
+          <h2 class="section-title">The plumber your neighbors recommend.</h2>
+          <ul class="why-list" style="margin-top: 2rem;">
+            <li class="why-item">
+              <span class="why-num">01</span>
+              <div>
+                <h4>Upfront pricing, always</h4>
+                <p>You get a clear quote before any work starts. No hidden fees, no surprise invoices.</p>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">02</span>
+              <div>
+                <h4>On time, every time</h4>
+                <p>We respect your schedule. If we say 10am, we're there by 10am, not a four-hour window.</p>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">03</span>
+              <div>
+                <h4>Clean, careful work</h4>
+                <p>Your home stays clean. We protect floors and surfaces and always clean up when we're done.</p>
+              </div>
+            </li>
+            <li class="why-item">
+              <span class="why-num">04</span>
+              <div>
+                <h4>Work guaranteed</h4>
+                <p>All labor is backed by a 1-year workmanship guarantee. If something isn't right, we'll fix it.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="why-cta-block">
+          <h3>Need a plumber today?</h3>
+          <p>We're available 24/7 for emergencies and can often schedule same-day service for non-urgent calls.</p>
+          <a href="tel:+15085550142" class="btn-orange">Call (508) 555-0142</a>
+          <p style="margin-top: 1.25rem; font-size: 0.8rem; color: rgba(255,255,255,0.4);">47 Highland Ave, Canton, MA 02021</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Reviews</p>
+      <h2 class="section-title">What our customers say.</h2>
+      <p class="section-sub" style="margin-bottom: 2.5rem;">Trusted by homeowners throughout Canton, Sharon, Stoughton, and surrounding towns.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Called Summit at 11pm on a Sunday with a burst pipe. They were at my house within the hour, fixed the issue, and the price was completely reasonable. Couldn't ask for more."</blockquote>
+          <p class="testimonial-author">Michael R.</p>
+          <p class="testimonial-loc">Canton, MA</p>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Used Summit for a full bathroom remodel. They coordinated everything, showed up when they said they would, and the finish work is excellent. Already booked them for the second bathroom."</blockquote>
+          <p class="testimonial-author">Diane M.</p>
+          <p class="testimonial-loc">Sharon, MA</p>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Finally a plumber who gives you a real price before starting. No surprises, clean work, done in one visit. This is the only plumber I'll ever call again."</blockquote>
+          <p class="testimonial-author">Tom K.</p>
+          <p class="testimonial-loc">Stoughton, MA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-band-inner">
+        <div>
+          <h2>Ready to get started?</h2>
+          <p>Call now or request a free estimate online. We'll get back to you the same day.</p>
+        </div>
+        <a href="tel:+15085550142" class="btn-white">Call (508) 555-0142</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="logo-name" style="color: white;">Summit Plumbing Co.</div>
+          <p>47 Highland Ave, Canton, MA 02021 &nbsp;&middot;&nbsp; Lic. #MP-28941</p>
+        </div>
+        <p class="footer-credit">Site by <a href="https://eglavin.io" target="_blank" rel="noopener">Elizabeth Glavin</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
